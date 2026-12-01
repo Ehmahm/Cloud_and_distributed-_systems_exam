@@ -4,7 +4,7 @@ services:
     ports:
       - "4566:4566"
     volumes:
-      - ./data/floci:/var/lib/localstack
+      - ./data/floci:/var/lib/localstack  
 
   ingestion:
     build: ./ingestion

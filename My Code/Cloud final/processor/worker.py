@@ -9,19 +9,23 @@ dynamodb = boto3.resource('dynamodb', endpoint_url='http://floci:4566', region_n
 QUEUE_NAME = "VaccinationQueue"
 TABLE_NAME = "Vaccinations"
 
-print("Processor started. Waiting for messages...")
+print("Processor started. Waiting 5 seconds for API to boot...")
+time.sleep(5) # Prevents the race condition
 
-# Self-healing: Create the table if it doesn't exist
+# Self-healing: Create Queue and Table if they don't exist
 try:
+    sqs.create_queue(QueueName=QUEUE_NAME)
     dynamodb.create_table(
         TableName=TABLE_NAME,
         KeySchema=[{'AttributeName': 'record_id', 'KeyType': 'HASH'}],
         AttributeDefinitions=[{'AttributeName': 'record_id', 'AttributeType': 'S'}],
         BillingMode='PAY_PER_REQUEST'
     )
-    print(f"Table {TABLE_NAME} created!")
+    print("Queue and Table are ready.")
 except Exception:
-    print(f"Table {TABLE_NAME} already exists.")
+    print("Queue and Table already exist.")
+
+
 
 while True:
     try:
