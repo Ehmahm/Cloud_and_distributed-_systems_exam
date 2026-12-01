@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.log
+demo/
+*.mp4
